@@ -1,0 +1,13 @@
+# LaTeX build artifacts
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.fdb_latexmk
+*.fls
+*.pdf

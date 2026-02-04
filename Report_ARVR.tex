@@ -1,0 +1,265 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[tc]{titlepic}
+\usepackage{tabularx}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{braket}
+\usepackage{amsmath}
+\usepackage{comment}
+\usepackage{graphicx}      
+\usepackage{subcaption}
+\usepackage[a4paper, margin=25mm]{geometry}
+
+
+\usepackage[
+  backend=biber,
+  style=ieee,
+  sorting=none,
+  backref=true,
+  hyperref=true
+]{biblatex}
+
+\addbibresource{embedded.bib}
+\usepackage{hyperref}
+
+\begin{document}
+
+% Title and author
+\begin{titlepage}
+  \begin{center}
+    \vspace*{0cm}
+
+    {\Huge\bfseries PROJECT REPORT}
+
+    \vspace{1cm}
+
+    {\Large\bfseries Augmented Reality and Virtual Reality}
+
+    \vspace{0cm}
+
+    \includegraphics[width=10cm]{images/logo_oth-aw.png}
+
+    \vspace{0cm}
+
+    {\Large\bfseries  }
+
+    \vspace{1cm}
+
+    {\small\bfseries Content Submitted and Authored by}
+    \vspace{0.25cm}
+    
+    \centering
+    \item \Large\bfseries Kashif Riyaz
+    \item \Large\bfseries Maneet singh
+    \item \Large\bfseries Nitesh Morem
+    \item \Large\bfseries Rishabh Umashankar
+    \vspace{1cm}
+
+    {\small\bfseries Supervised by}
+
+    \vspace{0.25cm}
+
+    {\Large\bfseries Prof. Dr. Ing. Gerald Pirkl}
+
+    \vspace{0.2cm}
+
+    \begin{center}
+      {\small Ostbayerische Technische Hochschule Amberg-Weiden}
+
+      {\small Department of Electrical Engineering, Media and Computer Science}
+    \end{center}
+
+    \vfill
+
+    {\large\today}
+  \end{center}
+\end{titlepage}
+
+{%
+  \hypersetup{
+    hidelinks      % temporarily hide borders and colors
+  }%
+  \tableofcontents
+}
+
+\newpage
+% 0 Abstract
+\begin{abstract}
+  Developments in the field of artificial intelligence are powered by a concept called deep learning.
+  In recent years, deep neural networks have played a significant role in the development of advanced models.
+  Students learning deep neural networks often face difficulties in understanding the underlying concepts, as they are hard to visualize.
+  The concept of CNNs (Convolutional Neural Networks) and their functioning is not intuitive, especially for beginners.
+  With this project implementation, we aim to make the learning process of CNNs smooth and interactive.
+  This implementation focuses on visualizing a simple yet functional deep neural network capable of recognizing handwritten digits.
+  The learning process is gamified in a virtual environment using Unity.
+  With this implementation, users are able to modify the parameters of the neural network and observe changes in predictions.
+  To make the learning experience more immersive, the environment is designed to allow interaction with objects in the virtual space.
+  Users can interact with objects in the virtual environment, write digits on a virtual whiteboard, and observe the CNN making predictions in real time.
+  As a novel implementation, the simple CNN model is hosted on a remote server, and Unity running on a VR headset communicates with the server in real time.
+  This implementation also demonstrates the possibility of running a model remotely while enabling dynamic communication from a VR device.
+  This experiment can be extended to host more complex and larger models on a remote server, while architectural exploration and interaction are performed in VR.
+  \vspace{1em}
+  \newline
+\end{abstract}
+
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{images/procedure.png}
+    \caption{Visualization of complete implementation}
+    \label{fig:text_extraction_inside}
+  \end{figure}
+
+\newpage
+
+\section{Motivation}
+  The visualization of handwritten digits using CNN in 3D space is motivated by works of Adam Harley. \cite{harleyCNN3D}
+  The work demonstrates the visualization of feature maps at every layer of CNN in 3D space.
+
+% 1. Env
+\section{Environment Setup}
+\begin{normalsize}
+  The virtual environment is created using Unity game engine. 
+  The environment is imported from unity Asset store - terrain, to make it simple.
+  The environment consists of a ground plane, open space, and various objects that the player can interact with.
+  The setup mimics a Lunar landscape with craters and rocks. 
+  The environment is lit using a directional light to simulate sunlight.
+  The player can move around the environment using keyboard and mouse controls. 
+  The environment is designed to be immersive and engage the user.
+  Movement are smooth and are implemented without gravity.
+
+\section{Player Movement}
+
+  \subsection{Player}
+    The player is represented by a first-person controller prefab in Unity. 
+    The prefab includes a camera, a character controller component, and a player movement script. 
+    The camera is positioned at the player's eye level to provide a first-person perspective.
+    The character is assigned is an Astronaut model to match the lunar environment.
+
+  \subsection{Movements}
+    The player movement is implemented using the Character Controller component in Unity. 
+    The player can move forward, backward, left, and right using the W, A, S, and D keys respectively.
+
+  \subsection{Mouse look}
+    The player can look around using the mouse. 
+    The arrow movement of the mouse is translated into rotation of the camera.
+    The look around is not constrained to a specific axis, allowing the player to look in any direction.
+
+\section{Player interaction with objects}
+
+  \subsection{Ray cast}
+    Raycasting is used to detect objects in the environment that the player can interact with. 
+    A ray is cast from camera view into the direction the player is looking. 
+    If the ray hits an object with the "Interactable" tag, the object is assigned to the player and  if tag is None - no action.
+
+  \subsection{Player - object interaction}
+    The player can interact with objects in the environment using raycasting. 
+    When the player presses the E key, a ray is cast.
+    If the ray hits an object's collider with the "Interactable" tag, the object's Interact method is called.
+    The interaction is flexible and it implemented for multiple objects. 
+    Every object is assigned with a script to define interactions.
+    When the player uses interaction key(E), the ray cast is called and when the ray hits the collider box of object that is tagged - Interactable,
+    then the highlighted when interaction is possible.
+    The object on selection is assigned to the players's camera view offset to make resemble player holding the object.
+    Repeating the interaction key(E) again releases the object from player's view to its original position.
+    Some objects have specific interactions defined in their scripts, like the whiteboard and jetpack.
+    The scripts modify either the behavior of the object or the player's movements.
+    The objects are stationary in the environment demonstrating inertia and untill the player interacts with them.
+    After interaction, the object float into the space and also follow physics of antigravity, elastic collisions.
+
+\section{Asset class and Objects}
+
+  \subsection{Whiteboard}
+    The whiteboard is an interactable object that allows the player to write digits using ray cast.
+    The object is created using a plane object with a white texture applied to it.
+    It has a collider component to detect interactions of ray cast.
+    Ray cast movement is tracked on the whiteboard to draw on the dashboard.\cite{Barnett_UnityVR_Whiteboard_2021}
+
+  \subsection{Jetpack}
+    The jetpack is an interactable object imported from Unity asset store that allows the player to fly around the environment.
+    It has a collider component to detect interactions with the player's ray cast.
+    With suitable script jetpack modifies the player's movement when equipped, enabling the player to hover in space.
+
+  \subsection{Lunar vehicle}
+    The lunar vehicle is an interactable asset store that allows the player to drive around the environment.
+
+  \subsection{Shredder}
+    The Shredder is an assembly of multiple objects that animated to simulate shredding of the user drawn input on whiteboard.
+    The motion of the shredder resembles a real-world paper shredder to visualize the concept of kernel trick on the input image.
+    The shredder is activated when the user presses the interaction key(E) while pointing to the  at the shredder main handle.
+    The conveyor belts and cutting blades are animated to simulate shredding when the main handle is interacted
+
+  \subsection{Control Room}
+    The control room is a set of objects which can be interacted to build the CNN network architecture.
+    The position of this room is elevated to give a better view of the environment and visualization of the entire network.
+    
+    \subsection{Building blocks}
+      The different components of a neural network is represented by different panels in the control room.
+      Panel are responsible for convolution, pooling, batch normalization, fully connected network and softmax layer.
+      The player must interact with these panels and order them correctly to visualize the full architecture.
+
+    \subsection{Connecting cables}
+      The connecting cables from respective panels are to be connected to a central processing server unit.
+      The cables are interactable objects that can be picked and connected to the sockets of the server unit.
+
+    \subsection{Server sockets}
+      The server unit has as series of sockets where the cables are to be connected.
+      The sockets show visual color feedback when the correct cable from respective panels are connected in the right order.
+      When the connection is correct, the color of the socket changes from grey to green.
+      When the connection is incorrect, the color of the socket is red.
+      Once all the connections are completed in the correct order, the server is activated and the processed image appears on the network
+      with corresponding prediction.
+      If there are no input image, then there is no visualization of the network as it is not initiated and triggered.
+   
+
+\section{Neural Network Integration}
+
+  \subsection{Architecture}
+    A simple neural network with 3 hidden layers is implemented with 1 input layer, 3 hidden layers and 1 softmax output layer for digit prediction.
+    Hooks are implemented at every layer to extract the features maps after conv operations.
+    The training data is taken from MINIST - an open dataset of handwritten digits with labels.
+    The implementation is made using pytorch framework.
+    The model is trained for 50 epochs and accuracy of 95\% on test data is achieved.
+    The model weights are saved and loaded on server on inference mode.
+
+  \subsection{Receiver}
+    The receiver is hosted on static HTTP web server from remote machine.
+    The receiver listens for the incoming image data from unity client.
+    The Pico VR headset is connected to the same local network as the web server is hosted.
+    Pico running unity client is configured to send the image data captured from the whiteboard when the user interacts with it
+    and triggers the prediction process.
+    The image data is sent as a byte array through request to the server.
+
+  \subsection{Server setup}
+    Refer server.py in code repository, where the neural network is implemented.
+    The server listens for the incoming image data from unity client.
+    The image is received, the processing is triggered and the prediction along with its corresponding feature map images at every layer is sent 
+    back to the unity client on Pico as response in the form of json data. The receiver unpacks the response and extracts the features maps and predictions
+    to be visualized in the virtual environment.
+  
+\section{Unity packages}
+
+  \subsection{Physics on object class}
+    The physics package of unity is used to simulate realistic movements with PhysicsVelocity and collisions.
+    The rigid body components on objects enable object selection.
+    The gravity is not set on all objects for the purpose of ease of interaction.
+    Physics of material is used to simulate relative movements.
+    As in the example shown with the shredder, any object dropped on the conveyor belt moves along the belt showing friction and object to object 
+    relative movements. The visualization of movement of the conveyor belt is done by animating the texture of the belt to simulate movements.
+    The blades of the shredder machine are also animated to simulate cutting action.
+
+  \subsection{Pico's OpenXR SDK}
+    All the VR interactions are now to be translated and reconfigured to android platform, as Pico headset can only run android applications - apk files
+    For this purpose, we use OpenXR SDK from Pico releases. \cite{PICO_Unity_OpenXR_2026}
+    The OpenXR SDK is imported to enable android builds. Each keys on previous keyboard and mouse controls are now mapped to Pico controllers.
+    The player movements are mapped to joystick controls. The interaction on Whiteboard is possible with the ray cast mapper to the controller's poke.
+
+  \end{normalsize}
+\newpage
+
+\printbibliography
+
+
+
+\end{document}
